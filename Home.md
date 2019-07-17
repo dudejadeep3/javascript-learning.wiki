@@ -1,1 +1,3 @@
-Welcome to the javascript-learning wiki!
+## Index
+
+* [Variables](variables.md)
