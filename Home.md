@@ -1,3 +1,3 @@
 ## Index
 
-* [Variables](variables.md)
+* [Variables](/variables.md)

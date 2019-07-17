@@ -48,4 +48,18 @@ var myVar = 0;
 ```
 
 ### Understanding Unitialized variables
-When JavaScript variables are declared, they have an initial values of <span style="color:orange">undefined</span>. If you do mathematical operation on <span style="color:orange">undefined</span> variable your result will be <span style="color:orange">NAN</span> which mean **\"Not a Number\"**. If you concatenate a string with an <span style="color:orange">undefined</span> variable, you will get a literal string of <span style="color:orange">"undefined"</span>
+When JavaScript variables are declared, they have an initial values of <span style="color:orange">undefined</span>. If you do mathematical operation on <span style="color:orange">undefined</span> variable your result will be <span style="color:orange">NAN</span> which mean **\"Not a Number\"**. If you concatenate a string with an <span style="color:orange">undefined</span> variable, you will get a literal string of <span style="color:orange">"undefined"</span>.
+
+### Case Sensitivity in Javascript
+In JavaScript all variables and function names are case sensitive. This means that capitalization matters.
+
+```MyVar``` is not same as ```MYVAR``` not ```myvar```. It is possible to have multiple distinct varialbles with the same name but different casing. It is strongly recommended that for sake of clarity, you don't use this language feature.
+
+#### Best Practice
+Write variable names in JavaScript in camelCase. In **camelCase**, multi-word varialbe names have the first word in lowercase and the first letter of each subsequent word is capitalized.
+
+```JavaScript
+var someVariable;
+var anotherVariableName;
+var thisVariableName;
+```  
