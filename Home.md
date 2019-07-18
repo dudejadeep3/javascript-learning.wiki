@@ -1,3 +1,6 @@
 ## Index
 
 * [Variables](variables)
+* [Basic Operations on Numbers](basic-operations)
+* [Compound Assignment](compound-assignment)
+* [Strings](strings)
