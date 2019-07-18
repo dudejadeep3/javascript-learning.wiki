@@ -82,7 +82,7 @@ The remainder operator ```%``` gives the remainder of the division of the two nu
 
 **Example**
 
-```JavaScript
+```
 5 % 2 = 1 because
 Math.floor(5 / 2) = 2 (Quotient)
 2 * 2 = 4
@@ -92,7 +92,7 @@ Math.floor(5 / 2) = 2 (Quotient)
 **Usage** <br/>
 In mathematics, a number can be checked to be even or odd by checking the remainder of the division of the number by 2.
 
-```JavaScript
+```
 17 % 2 = 1 (17 is odd)
 48 % 2 = 0 (48 is even)
 ```
