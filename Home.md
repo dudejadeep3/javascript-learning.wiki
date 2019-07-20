@@ -5,3 +5,4 @@
 * [Compound Assignment](compound-assignment)
 * [Strings](strings)
 * [Arrays](arrays)
+* [Functions](functions)
