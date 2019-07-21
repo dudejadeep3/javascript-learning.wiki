@@ -6,3 +6,4 @@
 * [Strings](strings)
 * [Arrays](arrays)
 * [Functions](functions)
+* [Logical Operations](logical-operations)
