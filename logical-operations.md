@@ -89,3 +89,113 @@ The inequality operator (```!=```) is the opposite of the equality operator. It 
 ```
 
 ### Comparison with strict inequality
+The strict inequality operator (```!==```) is the logical opposite of the strict equality operator. It means "Strictly Not Equal" and returns ```false``` where strict equality would return ```true``` and vice versa. Strict inequality will not convert data type.
+
+**Examples**
+```JavaScript
+3 !== 3 // false
+3 !== '3' // true
+4 !== 3 // true
+```
+
+### Comparison with the Greater than  operator
+
+The greater than operator (```>```) compares the values of two numbers. If the numbers to the left is greater than the number to the right, it return ```true```. Otherwise, it returns ```false```.
+
+Like the equality operator, greater than operator will convert data types of values while comparing.
+
+**Examples**
+```JavaScript
+5 > 3 // true
+7 > '3' // true
+2 > 3 // false
+`1` > 9 // false
+```
+
+### Comparison with the Greater Than or Equal To Operator
+
+The ```greater than or equal to``` operator (```>=```) compares the values of the two numbers. If the numbers to the left is greater than or equal to the number to the right, it returns ```true```. Otherwise, it returns ```false```.
+
+Like the equality operator, ```greater than or equal to``` operator will convert data types while comparing.
+
+**Examples**
+```JavaScript
+6 >= 6 //true
+7 >= '3' //true
+2 >= 3 //false
+'7' >= 9 //false
+```
+### Comparison with the Less than Operator
+
+The *less* than operator (```<```) compares the values of the two numbers. If the numbers to the left is less than the number to the right, it returns ```true```. Otherwise, it returns ```false```. Like the equality operator, *less than* operator converts data types while comparing.
+
+**Examples**
+```JavaScript
+2 < 5 //true
+'3' < 7 //true
+5 < 5 // false
+3 < 2 //false
+'8' < 4 // true
+```
+
+### Comparison with the Less Than or Equal to Operator
+
+The ```less than or equal to``` operator (```<=```) compares the values of two numbers. If the numbers to the left is less than or equal to the number to the right, it returns ```true```. If the number on the left is greater than the number on the right, it return ```false```. Like the equality operator, ```less than or equal to``` converts the data types.
+
+**Examples**
+
+```JavaScript
+4 <= 5 //true
+'7' <=7 // true
+5 <= 5 // true
+3 <=2 //false
+'8' <= 4 //false
+```
+
+### Comparison with the Logical And Operator
+Sometimes you will need to test more than one thing at a time. The *logical* and operator (```&&```) return ```true``` if and only if the operand to the left and right of it are true.
+
+The same effect could be achieved by nesting an if statement inside another if:
+
+```JavaScript
+if (num > 5){
+  if(num < 10){
+    return "Yes";
+  }
+}
+return "No"
+```
+will only return "Yes" if ```num``` is greater than ```5``` and less than ```10```. The same logic can be written as:
+
+```JavaScript
+if (num > 5 && num < 10){
+  return "Yes";
+}
+return "No";
+```
+### Comparison with the Logical or Operator
+
+The *logical* or opeartor (```||```) returns ```true``` if either of the operand is ```true```. Otherwise, it will return ```false```.
+
+The *logical* or operator is composed of two pipe symbols (```|```). This can be typically be found between your Backspace and Enter keys.
+
+The pattern below should look familiar from prior waypoints:
+
+```JavaScript
+if ( num > 10 ){
+  return "No";
+}
+
+if (num < 5){
+  return "No";
+}
+return "Yes";
+```
+will return "Yes" only if ```num``` is between ```5``` and ```10``` (5 and 10 included). The same logic can be written as:
+
+```JavaScript
+if (num > 10 || num < 5){
+  return "No";
+}
+return "Yes";
+```
