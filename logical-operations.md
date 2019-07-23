@@ -199,3 +199,195 @@ if (num > 10 || num < 5){
 }
 return "Yes";
 ```
+### Introducing Else Statement
+When a condition for an ```if``` statement is true, the block of code following it is executed. What about when the condition is false ? Normally nothing would happen. With an ```else``` statement, an alternate block of code is executed.
+
+
+```JavaScript
+if ( num > 10 ){
+  return "Bigger than 10";
+}else {
+  return "10 or Less";
+}
+```
+
+### Introducing Else If Statements
+If you have multiple conditions that need to be addressed, you can chain ```if``` statements together with ```else if``` statements.
+
+**Example**
+```JavaScript
+if ( num > 15 ){
+  return "Bigger than 15";
+}else if ( num < 5){
+  return "Smaller than 5";
+}else {
+  return "Between 5 and 15";
+}
+```
+
+### Logical order in If Else statements
+
+Order is important in ```if```, ```else if``` statements.
+
+The function is executed from top to bottom so you will want to be careful of what statement comes first.
+
+Take these two functions as example:
+
+```JavaScript
+function foo(x){
+  if( x < 1){
+    return "Less than one";
+  }else if ( x < 2 ){
+    return "Less than two";
+  }else {
+    return "Greater than or equal to two";
+  }
+}
+```
+
+And the second just switches the order of the statements:
+```JavaScript
+function foo(bar){
+  if ( x < 2 ){
+    return "Less than two";
+  }else if( x < 1){
+    return "Less than one";
+  }else {
+    return "Greater than or equal to two";
+  }
+}
+```
+While the two functions look nearly identical but if we pass a number to both we get different outputs.
+
+```JavaScript
+foo(0); // "Less than one"
+bar(0); // "Less than two"
+```
+### Chaining If Else Statements
+
+```if/else``` statements can be chained together for complex logic. Here is pseudocode of multiple chained ```if/ else if``` statements:
+
+```JavaScript
+if ( condition1){
+  statement1;
+}else if( condition2 ){
+  staetement2;
+}else if( condition3 ){
+  statement3;
+}
+....
+else {
+  statementN;
+}
+```
+### Switch Statements
+
+If you have many options to choose from, use a ```switch``` statement. A ```switch``` statements tests a value and can have many ```case``` statements which define various possible values. **Statements are executed from the first matched ```case``` value until a ```break``` is encountered.**
+
+Here is *pseudocode* example:
+```JavaScript
+switch(num){
+  case value1:
+    statement1;
+    break;
+  case value2:
+    statement2;
+    break;
+  ....
+  case valueN:
+    staementN;
+    break;
+}
+```
+
+```case``` values are tested with strict equality (```===```). The ```break``` tells JavaScript to stop executing statements. If the ```break``` is ommitted, the next statement will be executed.
+
+### Adding default option in Switch Statements
+
+In a ```switch``` statement you may not be able to specify possible values as ```case``` statements. Instead, you can add the ```default``` statement which will be executed if no matching ```case``` statements are found. Think of it like ```else``` statement in an ```if/else``` chain.
+
+A ```default``` statement should be the last case.
+
+```JavaScript
+switch(num){
+  case value1:
+    statement1;
+    break;
+  case value2:
+    statement2;
+    beak;
+  ....
+  default:
+    defaultStatement;
+    break;
+}
+```
+
+### Multiple Identical Options in Switch Statements
+
+If the ```break``` statement is omitted from a ```switch``` statement's ```case``` statements(s) are executed until a ```break``` statement is encountered. If you have multiple inputs with the same outputs, you can represent them in a ```switch``` statement like this:
+
+```JavaScript
+switch(val){
+  case 1:
+  case 2:
+  case 3:
+    result = "1, 2 or 3";
+    break;
+  case 4:
+    result = "4 alone";
+    break;
+}
+```
+case 1, 2 and 3 will all produce the same result.
+
+### Replacing If Else Chains with Switch
+If you have many options to choose from , a ```switch``` statement can be easier to write than many chained ```if/else``` statements.
+The following:
+
+```JavaScript
+if ( val === 1){
+  answer = "a";
+}else if( val === 2){
+  answer = "b";
+}else {
+  answer = "c";
+}
+```
+can be replace with:
+
+```JavaScript
+switch(val){
+  case 1:
+    answer = "a";
+    break;
+  case 2:
+    answer = "b";
+    break;
+  default:
+    answer = "c";
+    break;
+}
+```
+
+### Returning Boolean values from functions
+You may recall from Comparison with Equality operator that all comparison operators return a  boolean ```true``` or ```false``` value.
+
+Sometimes people use an if/else statement to do a comparison, like this:
+
+```JavaScript
+function isEqual(a,b){
+  if (a===b){
+    return true;
+  }else{
+    return false;
+  }
+}
+```
+But there's a better way to do this. Since ```===``` return ```true``` or ```false```, we can return the result of the comparison.
+
+```JavaScript
+function isEqual(a,b){
+  return a===b;
+}
+```

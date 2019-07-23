@@ -111,3 +111,17 @@ ourSum = sum(5, 12);
 ```
 
 will call ```sum``` function which returns a value of ```17``` and assign it to  ```ourSum``` variable.
+
+### Return early Pattern for Functions
+When a ```return``` statement is reached, the execution of the current function stops and controls return to the calling function.
+
+**Example**
+```JavaScript
+function myFun(){
+  console.log("Hello");
+  return "World";
+  console.log("byebye");
+}
+myFun();
+```
+The above outputs "Hello" to the console, returns "World", but ```"byebye"``` in never output, because the function exits at the ```return``` statement.
