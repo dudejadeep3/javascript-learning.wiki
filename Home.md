@@ -7,3 +7,4 @@
 * [Arrays](arrays)
 * [Functions](functions)
 * [Logical Operations](logical-operations)
+* [JavaScript Objects] (objects)
