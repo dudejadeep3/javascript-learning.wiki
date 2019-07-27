@@ -9,3 +9,5 @@
 * [Logical Operations](logical-operations)
 * [JavaScript Objects](objects)
 * [Loops](loops)
+* [Miscellaneous](miscellaneous)
+* [ES6](es6)
