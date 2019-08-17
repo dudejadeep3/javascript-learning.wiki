@@ -6,7 +6,7 @@ In JavaScript, we often don't need to name our functions, especially when passin
 
 ```JavaScript
 const myFunc = function(){
-  const myVar = "value";
+  const myVar = "value"; 
   return myVar;
 }
 ```

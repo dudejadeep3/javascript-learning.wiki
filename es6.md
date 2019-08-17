@@ -6,6 +6,8 @@ The most recent standardized version is ECMAScript 6 (ES6), released in 2015. Th
 
 * [```let``` and ```const```](let-keyword)
 * [Arrow Functions](arrow-function)
+* [Rest and Spread Operator](rest-spread)
+* [Destructuring](destruct)
 * [Classes](classes)
 * [Modules](modules)
 * [Promises](promises)
