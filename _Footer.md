@@ -1,1 +1,1 @@
-[Go To Home](Home.md)
+[Go To Home](Home)
