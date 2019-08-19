@@ -10,6 +10,7 @@ The most recent standardized version is ECMAScript 6 (ES6), released in 2015. Th
 * [Destructuring](destruct)
 * [Template Literals](template-literals)
 * [Classes](classes)
+* [Import Export Statements](import-export)
 * [Modules](modules)
 * [Promises](promises)
 * [Generators](generators)
