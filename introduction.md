@@ -1,6 +1,6 @@
 ### Introduction
 
-**JavaScript (JS)** is a lightweight, interpreted (Just-in-time compilation), object-oriented language with first-class functions, and is best known as scripting language for Web Pages, but it's used in many non-browser environments as well.
+**JavaScript (JS)** is a lightweight,single threaded, interpreted (Just-in-time compilation), object-oriented language with first-class functions, and is best known as scripting language for Web Pages, but it's used in many non-browser environments as well.
 
 - **lightweight** : Small memory footprint, easy to implement
 - **interpreted** : No compilation. Instructions executed directly

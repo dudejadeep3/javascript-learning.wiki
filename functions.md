@@ -195,3 +195,127 @@ myFun();
 ```
 
 The above outputs "Hello" to the console, returns "World", but `"byebye"` in never output, because the function exits at the `return` statement.
+
+### Functions on Objects
+
+We can add `function` as a `Object` property. That's how we have `Objects` with methods in JavaScript.
+
+```JavaScript
+var myObj = {
+  'testProp':true
+}
+
+myObj.myMethod = function(){
+  console.log('Function inside object')
+};
+
+myObj.myMethod();// Function inside object
+```
+
+### Understanding the this keyword
+
+```JavaScript
+var person = {
+  'firstName':'John',
+  'lastName':'Doe',
+  'getFullName':function(){
+    return person.firstName + ' ' + person.lastName
+  }
+}
+
+var fullName = person.getFullName();
+
+console.log(fullName); // John Doe
+
+var person2 = person;
+person = {};
+console.log(person2.getFullName()); // undefined undefined
+```
+
+The problem with current code is that in `getFullName` function we have used `person` variable to access the properties of the `Object`. When we assign the same object to different variable, it will work untill the `person` variable also point to the same object.
+
+If the `person` variable is changed as shown in the above case, the `function` will not work properly. To avoid the current situration, we can use `this` keyword which points to the current object properties.
+
+```JavaScript
+var person = {
+  'firstName':'John',
+  'lastName':'Doe',
+  'getFullName':function(){
+    return this.firstName + ' ' + this.lastName
+  }
+}
+
+var fullName = person.getFullName();
+
+console.log(fullName); // John Doe
+
+var person2 = person;
+person = {};
+console.log(person2.getFullName()); // John Doe
+```
+
+In this case the `function` `getFullName` works properly.
+
+```JavaScript
+var person = {
+  'firstName':'John',
+  'lastName':'Doe',
+  'getFullName':function(){
+    return person.firstName + ' ' + person.lastName
+  },
+  'address':{
+    'street':'123 JS Street',
+    'city':'JS',
+    'state':'CA'
+  },
+  'isFromState':function(state){
+    if(this.address.state === state){
+      return true;
+    }
+    return false;
+  }
+}
+console.log(person.isFromState('CA1'));// false
+```
+
+### Default Function Arguments
+
+Following are the arguments which are passed by JavaScript implicity in function call:
+
+- arguments
+- this
+
+- argument: It holds the value of the arguments passed to the function. In case more number of arguments are passed to the function than required then we can access them using `argument`. It is an object holding these values in addition to some other properties like `length`.
+
+```JavaScript
+function add(a,b){
+  console.log(argumetnts); // Arguments { 0: 1, 1: 2, 2: 3, 3: 4, 4: 5, … }
+  return a + b;
+}
+console.log(add(1,2,3,4,5)); // 3
+```
+
+Modified code to add all passed arguments
+
+```JavaScript
+function add(){
+  var i;
+  var sum = 0;
+  for( i = 0; i < arguments.length; i++){
+    sum = sum + arguments[i];
+  }
+  return sum;
+}
+console.log(add(1,2,3,4,5));
+```
+
+### Summary
+
+- Functions can be written in literal form
+- A function is a 'value' that can be assigned to a variable.
+- Can be called by passing in arguments.
+- Functions are Objects!.
+- Flexible argument count.
+- No Function Overloading
+- Default Arguments
+- The `arguments` argument.

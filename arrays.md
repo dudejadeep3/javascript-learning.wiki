@@ -60,6 +60,14 @@ arr[3][0]; // equals [10,11,12]
 arr[3][0][1]; // equals 11
 ```
 
+### Array Methods
+
+- `push()`
+- `pop()`
+- `shift()`
+- `unshift()`
+- `forEach()`
+
 ### Manipulate Arrays with push()
 
 An easy way to append data to the end of the array is via the `push()` function.
@@ -68,9 +76,11 @@ An easy way to append data to the end of the array is via the `push()` function.
 
 ```JavaScript
 var arr = [1,2,3];
-arr.push(4);
+var returnedValue = arr.push(4); // 4
 // arr is now [1,2,3,4]
 ```
+
+`push` returns the updated length of the `array` which in this case is 4.
 
 other way is to directly assign the value to the next location of the array.
 
@@ -105,6 +115,19 @@ That's where `.shift()` comes in. It works just like `.pop()`, except it removes
 Not only can you `shift` element off the beginning of an array, you can also `unshift` elements to the beginning of an array i.e. add elements in front of the array.
 
 `.unshift()` works exactly like `.push()`, but instead of adding the element at the end of the array `unshift()` adds the element at the beginning of the array.
+
+### forEach Method
+
+It is used to loop over an `Array` and takes a `function` as an argument.
+
+```JavaScript
+var myArray = [10,20,30,40];
+
+var myFunction = function(item, index, array){
+  console.log('For an element ' + item);
+}
+myArray.forEach(myFunction);
+```
 
 ### Structure of Array
 
