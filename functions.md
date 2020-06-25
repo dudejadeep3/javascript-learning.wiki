@@ -1,6 +1,6 @@
 ## Functions
 
-In JavaScript, we can divide our code into reusable parts called *functions*.
+In JavaScript, we can divide our code into reusable parts called **functions**.
 
 Here is an example of function:
 
@@ -12,32 +12,92 @@ function functionName(){
 
 You can call or invoke this function by using its name followed by parentheses, like this:
 
-```functionName()```
+`functionName()`
 
-Every time the function is called it will print out the message ```"Hello World"``` on the dev console. All of the code between the curly braces will be executed every time the function is called.
+Every time the function is called it will print out the message `"Hello World"` on the dev console. All of the code between the curly braces will be executed every time the function is called.
 
 ### Passing values to Functions with Arguments
 
-*Parameters* are variables that act as placeholders for the values that are to be input to a function when it is called. When a function is defined, it is typically defined along with one or more parameters. The actual values that are input(or "passed") into a function when it is called are known as *arguments*.
+_Parameters_ are variables that act as placeholders for the values that are to be input to a function when it is called. When a function is defined, it is typically defined along with one or more parameters. The actual values that are input(or "passed") into a function when it is called are known as _arguments_.
 
-Here is a function with two parameters, ```param1``` and ```param2```:
+Here is a function with two parameters, `param1` and `param2`:
 
 ```JavaScript
 function testFun(param1, param2){
   console.log(param1, param2);
 }
 ```
-Then we can call ```testFun```:
 
-```testFun("Hello", "World");```
+Then we can call `testFun`:
 
-We have passed two arguments, ```"Hello"``` and ```"World"```. Inside the function, ```param1``` will equal ```"Hello"``` and ```param2``` will equal ```"World"```. Note that you could call ```testFun``` again with different arguments and the parameters would take on the value of the new arguments.
+`testFun("Hello", "World");`
+
+We have passed two arguments, `"Hello"` and `"World"`. Inside the function, `param1` will equal `"Hello"` and `param2` will equal `"World"`. Note that you could call `testFun` again with different arguments and the parameters would take on the value of the new arguments.
+
+### Flexible arguments counts
+
+JavaScript is flexible when it comes to argument matching based on count for `function` execution.
+
+- If the number of arguments that you send to a function is less than what it expects than the remaining arguments are going to be assigned as `undefined` values.
+- If the number of arguments that you send to a function are more that what it expects than the extra arguments are ignored.
+
+**Note:** This also has other implication that overloaded functions are not possible in JavaScript. The last function definition will be considered for execution for subsequent calls.
+
+```JavaScript
+function sayHello(name,timeOfDay){
+  console.log('Hello ' + name + ' Time of day is ' + timeOfDay);
+}
+sayHello('John','afternoon'); // Hello John Time of day is afternoon
+sayHello('John') // Hello John Time of day is undefined
+sayHello('John','afternoon',1); // // Hello John Time of day is afternoon
+```
+
+### Function Expression
+
+Functions in JavaScript are first class values which means functions are actually value in JavaScript similar to string, number etc.
+
+```JavaScript
+var f = function foo(){
+  console.log('Hello');
+}
+f(); // Hello
+foo(); // foo is not defined
+```
+
+The above function declaration is function expression.
+We don't required the naming `foo` in the function expression. Following expression will also work.
+
+```JavaScript
+var f = function(){
+  console.log('Hello');
+}
+f(); // Hello
+```
+
+This way of creating function (without name) is known as `anonymous` function expression. If we assign `f` to any other value, we will loose the `anonymous` function.
+
+### Functions as arguments
+
+Function is a value in JavaScript. So just like we pass `string` to another `function`, we can pass a `function` as value to another `function` where it will be executed.
+
+```JavaScript
+var f = function(){
+  console.log('Hello');
+}
+
+function executor(fn){
+  fn();
+}
+
+executor(f);
+```
 
 ### Global Scope and Functions
 
-In JavaScript, *scope* refers to the visibility of variables. Variables which are defined outside of a function block have the *Global Scope*. This means, they can be seen everywhere in your JavaScript code.
+In JavaScript, _scope_ refers to the visibility of variables. Variables which are defined outside of a function block have the _Global Scope_. This means, they can be seen everywhere in your JavaScript code.
 
-**Variables which are used without the ```var``` keyword are automatically created in the ```global``` scope.** This can create unintended consequences elsewhere in your code or when running again. You should always declare your variables with ```var```.
+**Variables which are used without the `var` keyword are automatically created in the `global` scope.** This can create unintended consequences elsewhere in your code or when running again. You should always declare your variables with `var`.
+
 ```JavaScript
 var myGlobal = 10; // global Scope
 
@@ -47,11 +107,11 @@ function functionName(){
 }
 ```
 
-
 ### Local Scope and functions
-Variables which are declared within function, as well as the function parameters have *local* scope. That means, they are only visible within that function.
 
-Here is a function ```myTest``` with a local variable called ```loc```.
+Variables which are declared within function, as well as the function parameters have _local_ scope. That means, they are only visible within that function.
+
+Here is a function `myTest` with a local variable called `loc`.
 
 ```JavaScript
 function myTest(){
@@ -62,12 +122,14 @@ myTest(); // logs foo
 console.log(loc); // loc is not defined
 ```
 
-```loc``` is not defined outside of the function.
+`loc` is not defined outside of the function.
 
 ### Global vs. Local Scope in Functions
-It is possible to have both *local* and *global* variables with the same name. When you do this, the ```local``` variables takes precedence over the ```global``` variable.
+
+It is possible to have both _local_ and _global_ variables with the same name. When you do this, the `local` variables takes precedence over the `global` variable.
 
 **Example** <br/>
+
 ```JavaScript
 var someVar = "Hat";
 function myFun(){
@@ -75,12 +137,15 @@ function myFun(){
   return someVar;
 }
 ```
-The function ```myFun``` will return ```"Head"``` because the ```local``` version of the variable is present which take precedence over the global variable.
+
+The function `myFun` will return `"Head"` because the `local` version of the variable is present which take precedence over the global variable.
 
 ### Return a Value from a Function
-We can pass values into function with *arguments*. You can use a ```return``` statement to send a value back out of a function.
+
+We can pass values into function with _arguments_. You can use a `return` statement to send a value back out of a function.
 
 **Example**
+
 ```JavaScript
 function plusThree(num){
   return num + 3;
@@ -89,7 +154,8 @@ var answer = plusThree(5); // 8
 ```
 
 ### Understanding undefined value returned from a Function
-A function can include the ```return``` statement but it doesn't have to. In that case that the function doesn't have a ```return``` statement, when you call it, the function processes the inner code but the returned value is ```undefined```.
+
+A function can include the `return` statement but it doesn't have to. In that case that the function doesn't have a `return` statement, when you call it, the function processes the inner code but the returned value is `undefined`.
 
 ```JavaScript
 var sum = 0;
@@ -99,23 +165,26 @@ function addSum(num){
 var returnedValue = addSum(3); // sum will be modifed but returned value is undefined
 ```
 
-```addSum``` is a function without a ```return``` statement. The function will change the global ```sum``` variable but the returned value of the function is ```undefined```.
+`addSum` is a function without a `return` statement. The function will change the global `sum` variable but the returned value of the function is `undefined`.
 
 ### Assignment with a Returned Value
+
 If you'll recall from our discussion of Storing Values with the Assignment Operator, everything to the right of the equal sign is resolved before the value is assigned. This means we can take the return value of a function and assign it to a variable.
 
-Assume we have pre-defined a function ```sum``` which adds two numbers together, then:
+Assume we have pre-defined a function `sum` which adds two numbers together, then:
 
 ```JavaScript
 ourSum = sum(5, 12);
 ```
 
-will call ```sum``` function which returns a value of ```17``` and assign it to  ```ourSum``` variable.
+will call `sum` function which returns a value of `17` and assign it to `ourSum` variable.
 
 ### Return early Pattern for Functions
-When a ```return``` statement is reached, the execution of the current function stops and controls return to the calling function.
+
+When a `return` statement is reached, the execution of the current function stops and controls return to the calling function.
 
 **Example**
+
 ```JavaScript
 function myFun(){
   console.log("Hello");
@@ -124,4 +193,5 @@ function myFun(){
 }
 myFun();
 ```
-The above outputs "Hello" to the console, returns "World", but ```"byebye"``` in never output, because the function exits at the ```return``` statement.
+
+The above outputs "Hello" to the console, returns "World", but `"byebye"` in never output, because the function exits at the `return` statement.
